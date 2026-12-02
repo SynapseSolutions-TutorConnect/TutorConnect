@@ -1,6 +1,7 @@
 // =====================================================================
 // js/reportes.js · Reporte estadístico del coordinador (SCR-007 · TC-26)
 // Requiere: js/supabase.js (db, ejecutar, mostrarError, mostrarCargando)
+//           Flatpickr (CDN en admin.html)
 // =====================================================================
 
 // ---------------------------------------------------------------------
@@ -13,9 +14,16 @@ function fechaLocalISO(fecha = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
+// Convierte "2026-08-01" → "01/08/2026" para mostrar al usuario
+function formatearFechaMX(fechaISO) {
+  if (!fechaISO) return '';
+  const [y, m, d] = fechaISO.split('-');
+  return `${d}/${m}/${y}`;
+}
+
 function obtenerRangoRapido(tipo) {
   const hoy = new Date();
-  const hoyISO = fechaLocalISO(hoy);
+  const hasta = fechaLocalISO(hoy);
 
   if (tipo === 'semana') {
     const diaSemana = hoy.getDay(); // 0 = domingo, 1 = lunes ... 6 = sábado
@@ -35,9 +43,9 @@ function obtenerRangoRapido(tipo) {
   const anio = hoy.getFullYear();
   const mes = hoy.getMonth(); // 0-indexed (7 = agosto)
   if (mes >= 7) {
-    return { desde: `${anio}-08-01`, hasta: `${anio}-12-31`, hoy: hoyISO };
+    return { desde: `${anio}-08-01`, hasta: `${anio}-12-31`, hoy: hasta };
   }
-  return { desde: `${anio}-01-15`, hasta: `${anio}-07-31`, hoy: hoyISO };
+  return { desde: `${anio}-01-15`, hasta: `${anio}-07-31`, hoy: hasta };
 }
 
 function formatearEstrellas(promedio) {
@@ -285,7 +293,7 @@ async function generarReporte(desde, hasta) {
     }
 
     document.getElementById('reporte-rango-texto').textContent =
-      `Mostrando estadísticas del ${desde} al ${hasta}.`;
+      `Mostrando estadísticas del ${formatearFechaMX(desde)} al ${formatearFechaMX(hasta)}.`;
 
     if (filas.length === 0) {
       mostrarEstadoReporte('vacio');
@@ -382,12 +390,23 @@ async function iniciarReportes() {
     });
   };
 
+  const configCalendario = {
+    locale: 'es',
+    dateFormat: 'Y-m-d', // Valor interno para Supabase (YYYY-MM-DD)
+    altInput: true,
+    altFormat: 'd/m/Y',  // Formato visual nacional (DD/MM/AAAA)
+    onChange: () => marcarBotonActivo(''),
+  };
+
+  const fpDesde = flatpickr(inputDesde, configCalendario);
+  const fpHasta = flatpickr(inputHasta, configCalendario);
+
   botonesRapidos.forEach((btn) => {
     btn.addEventListener('click', () => {
       const tipo = btn.dataset.periodo;
       const { desde, hasta } = obtenerRangoRapido(tipo);
-      inputDesde.value = desde;
-      inputHasta.value = hasta;
+      fpDesde.setDate(desde, false);
+      fpHasta.setDate(hasta, false);
       marcarBotonActivo(tipo);
       generarReporte(desde, hasta);
     });
@@ -398,12 +417,12 @@ async function iniciarReportes() {
     generarReporte(inputDesde.value, inputHasta.value);
   });
 
-  // Carga inicial por defecto: inicio del semestre a hoy
-  const semestre = obtenerRangoRapido('semestre');
-  inputDesde.value = semestre.desde;
-  inputHasta.value = semestre.hoy;
-  marcarBotonActivo('');
+  // Carga inicial por defecto: todo el semestre
+  const inicial = obtenerRangoRapido('semestre');
+  fpDesde.setDate(inicial.desde, false);
+  fpHasta.setDate(inicial.hasta, false);
+  marcarBotonActivo('semestre');
 
-  await generarReporte(semestre.desde, semestre.hoy);
+  await generarReporte(inicial.desde, inicial.hasta);
   await cargarPromedioAsesores();
 }
