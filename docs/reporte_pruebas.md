@@ -40,7 +40,15 @@ Evidencia RN-01: [Rechazo de correo no institucional](capturas/pruebas/RN-01-cor
 | ID | Responsable | Precondiciones | Pasos | Datos usados | Resultado esperado | Resultado obtenido | Estado | Fecha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RNF-001 | Gamaliel Jiménez | Sesión de estudiante2 en GitHub Pages | Intentar lectura y cambios directos; insertar solicitud Aceptada directamente desde consola | Tabla solicitud_asesoria; solicitud 125; franja 135 | Rechazar escritura directa no autorizada en solicitud_asesoria | Insert rechazado con HTTP 403 y código 42501 por RLS; lectura devuelve cero filas y updates no modifican filas. Complementa las pruebas previas de rol y notificaciones | ✅ | 25/11/2026 |
-| RNF-002 | Yael | Matriz y capturas de T24 disponibles | Revisar matriz de 8 pantallas en 360, 768 y 1440 px y estados de interfaz | Pendiente de enlazar matriz | Cumplimiento responsive documentado | Pendiente de revisión | ⏳ | Pendiente |
+| RNF-002 | Yael Hernández Jiménez | Matriz y capturas de T24 recuperadas desde qa | Reutilizar la revisión de ocho pantallas en 360, 768 y 1440 px; comprobar enlaces de evidencias | docs/revision_responsive.md y docs/capturas/responsive/ | Diseño adaptable sin desbordamiento horizontal en los tamaños evaluados | Yael reporta cumplimiento responsive; matriz disponible con 51 imágenes enlazadas y 0 archivos faltantes. Pendiente validación del Scrum Master y confirmación de correspondencia con la versión evaluada | ⏳ | Ejecución: 25/11/2026; enlaces verificados: 04/12/2026 |
+### Evidencia de RNF-002
+
+- [Matriz responsive de T24](revision_responsive.md).
+- [Capturas responsive](capturas/responsive/).
+- [Ficha de Yael](resultados_yael_t27.md).
+
+Comprobación del 04/12/2026: 51 imágenes enlazadas y 0 archivos faltantes.
+Pendiente de validación del Scrum Master.
 | RNF-003 | Yael, con mediciones de Edgar, Carlos y Gamaliel | Network abierto y sin limitación de velocidad | Registrar petición, HTTP y tiempo de las operaciones de los cinco escenarios | Ver tabla de mediciones inferior | Cada operación medida ≤ 2000 ms | Registro 1090 y 297 ms; solicitar_asesoria 172 ms; resolver_solicitud 245 ms; calificar_asesoria a tres días 246 ms. Falta completar cobertura, fechas y evidencia de ESC-004 | ⏳ | Parcial: 20–25/11/2026; fecha de Yael pendiente |
 | Permisos | Edgar Charrez | Sesión de Estudiante con autorización de asesor; materia de prueba ID 47 activa | Intentar abrir admin.html, consultar reporte_materias y crear, editar y desactivar una materia desde la consola del sitio publicado | Materia PRUEBA_T27_EDITAR_DESACTIVAR, ID 47; carrera ID 1; reporte del 01/11/2026 al 30/11/2026 | Acceso y operaciones administrativas no autorizadas bloqueados | admin.html redirigió al Panel; reporte rechazado con «Solo el coordinador puede ver reportes»; creación rechazada por permisos; edición conservó el nombre original y desactivación conservó estado_activo=true | ✅ | 23/11/2026 |
 
