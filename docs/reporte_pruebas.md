@@ -28,11 +28,11 @@ Cada fila se aprueba únicamente cuando pasan todos sus subcasos.
 | RN-01 | Edgar Charrez | Sin sesión; formulario de registro del sitio publicado | Completar campos válidos e intentar registrar un correo Gmail | Correo de prueba con dominio @gmail.com | Rechazar el registro no institucional | Mostró «Acceso restringido a cuentas institucionales» y no permitió continuar | ✅ | 23/11/2026 |
 | RN-02 | Ximena Alcantara Omaña | Estudiante sin materias aprobadas; profesor autorizado únicamente para materia 41 | Comprobar menú y acceso a Agenda; revisar materias disponibles; intentar publicar sin autorización en SQL con rollback | estudiantet19; profesort19; materias 41 y 5 | Impedir publicación de materias no autorizadas | Estudiante sin Mi agenda y redirigido al Panel; profesor solo ve materia 41; ambos intentos SQL no autorizados rechazados con «No tienes autorización para asesorar esta materia.» | ✅ | 20/11/2026 |
 | RN-03 | Gamaliel Jiménez | Estudiante con solicitud Pendiente y asesor con bloque existente a la misma hora | Solicitar otra franja simultánea; revisar horas disponibles del asesor; intentar duplicar su bloque en SQL | Franjas 134 y 135; profesores 1 y 2; 26/11/2026 a las 10:00 | Rechazar ambos solapamientos | Segunda solicitud rechazada con «Ya tienes un compromiso agendado a esa misma hora.»; selector del asesor omite las 10:00; insert SQL rechazado con 23505, restricción uq_franja_asesor_bloque | ✅ | 23/11/2026 |
-| RN-04 | Yael | Dos estudiantes y una franja libre | Intentar doble reserva; rechazar y cancelar; comprobar liberación en ambos casos | Cálculo diferencial, 26/11/2026, 08:00; faltan IDs y ficha | Segunda reserva rechazada; franja liberada en ambos casos | Se ve rechazo «Este horario ya no está disponible»; faltan datos que identifiquen la misma franja liberada por rechazo y por cancelación | ⏳ | Pendiente de confirmar por ejecutor |
+| RN-04 | Yael Hernández Jiménez | Dos estudiantes sobre una franja libre; franja disponible para comprobar rechazo y cancelación | Intentar reserva simultánea; rechazar solicitud 145; reservar nuevamente y cancelar solicitud 146; comprobar disponibilidad | Concurrencia: franja 153, Cálculo diferencial, 26/11/2026, 08:00–09:00; liberación: franja 172, profesor 3, Base de Datos, 05/12/2026, 16:00–17:00 | Segunda reserva rechazada; franja liberada después del rechazo y de la cancelación | Segundo intento bloqueado con «Este horario ya no está disponible»; franja 172 disponible nuevamente tras solicitud 145 Rechazada y solicitud 146 Cancelada | ✅ | 24/11/2026 y 03/12/2026 |
 | RN-05 | Carlos | Solicitud 135 Pendiente con inicio a menos de 24 h | Abrir flujo de solicitudes y procesar vencimientos; consultar estado posterior | Solicitud 135; tutor1; estudiante con datos protegidos; Fundamentos de Programación; 26/11/2026 a las 07:00 | Solicitud Caducada | Estado Pendiente inicial y Caducada posterior; procesar_vencimientos 204 en 125 ms | ✅ | 25/11/2026 |
 | RN-06 | Gamaliel Jiménez | Citas Aceptadas aproximadamente a 12 h y 60 h del inicio | Comprobar bloqueo a 12 h; cancelar la cita a 60 h; verificar estado, notificación y liberación | Solicitudes 102 y 103; franjas 133 y 134 | Permitir cancelación a más de 48 h y bloquearla a menos de 48 h | Solicitud 102 bloqueada; solicitud 103 Cancelada; aviso enviado a profesor1 y franja 134 disponible nuevamente en Buscar | ✅ | 23/11/2026 |
 | RN-07 | Carlos | Citas Realizadas dentro y fuera de siete días | Calificar dentro del plazo; repetir; intentar fuera del plazo; revisar formulario sin texto | Solicitud 136 del 24/11/2026 a las 16:00; 5 estrellas; solicitud 93 del 12/11/2026 a las 08:00 para fuera de plazo | Una sola evaluación dentro de siete días y sin texto | Evaluación registrada, HTTP 204 en 186 ms; repetición rechazada «Esta asesoría ya fue calificada»; fuera de plazo rechazado «El periodo de evaluación ha expirado»; formulario sin texto | ✅ | 25/11/2026 |
-| RN-09 / RN-10 | Yael | Cita sin cerrar por más de 48 h; bloques a menos de 24 h | Verificar vencimiento; intentar publicar y solicitar dentro del límite | Publicación: 26/11/2026 a las 09:00; falta ficha con hora de ejecución e IDs | Sin registro; publicación y solicitud rechazadas | Historial muestra Sin registro y publicación muestra aviso de 24 h. Faltan fecha/hora de la cita para acreditar las 48 h y evidencia identificable del bloqueo de solicitud a menos de 24 h | ⏳ | Pendiente de confirmar por ejecutor |
+| RN-09 / RN-10 | Yael Hernández Jiménez | Cita sin cerrar desde hace más de 48 h; intentos de publicación y solicitud a menos de 24 h | Consultar historial y horario; intentar publicar dentro del límite; solicitar franja 171 desde consola del sitio publicado | Cita: Base de Datos, profesor1, 10/11/2026, 18:00–19:00; publicación: intento 25/11 a las 20:15 para 26/11 a las 09:00; solicitud: franja 171, intento 03/12 a las 17:22:40 para 04/12 a las 17:00 | Cita Sin registro; publicación y solicitud bloqueadas por anticipación insuficiente | Cita Sin registro comprobada el 03/12 a las 17:40; publicación con 12 h 45 min bloqueada; solicitud con menos de 24 h rechazada con HTTP 400 y «Solo puedes solicitar horarios con más de 24 horas de anticipación» | ✅ | 25/11/2026 y 03/12/2026 |
 
 Evidencia RN-01: [Rechazo de correo no institucional](capturas/pruebas/RN-01-correo-no-institucional.png).
 ## 3. Requisitos no funcionales y permisos
@@ -67,7 +67,7 @@ Bugs: ninguno detectado en estos intentos. Pendiente de verificación del Scrum 
 | ESC-001 | registrar_perfil | 204 | 297 ms | Cumple ≤ 2000 ms | Edgar | 20/11/2026 |
 | RN-03, operación complementaria | Solicitud base de la franja 134 | 200 | 472 ms | Cumple ≤ 2000 ms para esta petición | Gamaliel Jiménez | 23/11/2026 |
 | ESC-005, ejecución anterior complementaria | calificar_asesoria | 204 | 611 ms | Cumple para esta petición; no corresponde al caso de tres días | Gamaliel Jiménez | 24/11/2026 |
-| ESC-002 | solicitar_asesoria (fetch; excluye preflight) | 200 | 172 ms | Cumple para esta petición | Yael | Pendiente de confirmar |
+| ESC-002 | Yael Hernández Jiménez | Franja libre a más de 24 h; sesiones de dos estudiantes | Solicitar como estudiante2; comprobar Pendiente y Congelado; buscar como estudiante3 | Franja 141; solicitud 137; profesor1; Bases de Datos; 26/11/2026, 07:00–08:00, Virtual | Solicitud Pendiente; franja Congelado y no disponible para otro estudiante | Solicitud 137 Pendiente; franja 141 pasó de Libre a Congelado y dejó de aparecer para estudiante3; solicitar_asesoria respondió en 172 ms | ✅ | 24/11/2026 |
 | ESC-003 | resolver_solicitud | 204 | 245 ms | Cumple para esta petición | Carlos | 25/11/2026 |
 | ESC-005, tres días | calificar_asesoria | 204 | 246 ms | Cumple para esta petición | Gamaliel Jiménez | 25/11/2026 |
 | ESC-004 | Intento de cancelación rechazado | 400 | Pendiente | Falta medición; el botón bloqueado no genera una petición | Gamaliel Jiménez | 23/11/2026 |
@@ -177,6 +177,20 @@ Carlos declara revisión cruzada de las funciones probadas. Gamaliel declara rev
 - RNF-002: [Panel móvil complementario](capturas/pruebas/RNF-002-01-responsive-movil.jpeg). Falta enlazar y validar la matriz completa de T24; una captura no la sustituye.
 
 La fecha UTC de la evaluación 17 (26/11/2026 02:57) corresponde al 25/11/2026 en Ciudad de México, coherente con la ficha de Gamaliel. Los datos personales de ESC-001 permanecen enmascarados.
+### Actualización de evidencias de Yael — 03/12/2026
+
+[Ficha corregida de resultados de Yael](resultados_yael_t27.md).
+
+Yael Hernández Jiménez confirmó la ejecución sobre GitHub Pages y declaró que no programó las funciones evaluadas.
+
+La ficha completa los datos de ESC-002 y aclara que la concurrencia de RN-04 corresponde a la franja 153, mientras que la liberación por rechazo y cancelación corresponde a la franja 172, solicitudes 145 y 146.
+
+Las capturas actualizadas muestran la liberación tras ambos estados, la cita Sin registro con su horario desplegado y el rechazo explícito de solicitud con menos de 24 horas. La publicación se intentó con 12 h 45 min de anticipación.
+
+ESC-002, RN-04 y RN-09/RN-10 quedan aprobadas en ejecución, sujetas a validación del Scrum Master. Esta actualización sustituye las observaciones anteriores sobre evidencia faltante de esos casos.
+
+RNF-002 permanece pendiente de enlazar y validar la matriz completa de T24. RNF-003 permanece pendiente de completar la cobertura de mediciones.
+
 
 ## 5. Bugs
 
@@ -199,17 +213,20 @@ resultado esperado, resultado obtenido, captura y prioridad.
 | Concepto | Cantidad |
 | --- | ---: |
 | Pruebas principales planificadas | 17 |
-| Aprobadas en ejecución, sujetas a validación del Scrum Master | 11 |
+| Aprobadas en ejecución, sujetas a validación del Scrum Master | 14 |
 | Fallidas en las filas principales | 0 |
-| Pendientes, incluidas ejecuciones parciales y documentación | 6 |
+| Pendientes | 3 |
 
-Comprobación: 11 + 0 + 6 = 17.
+Comprobación: 14 + 0 + 3 = 17.
 
-Aprobadas: ESC-001, ESC-004, ESC-005, RN-01, RN-02, RN-03, RN-05, RN-06, RN-07, RNF-001 y Permisos.
+Aprobadas: ESC-001, ESC-002, ESC-004, ESC-005, RN-01, RN-02, RN-03, RN-04, RN-05, RN-06, RN-07, RN-09/RN-10, RNF-001 y Permisos.
 
-Pendientes: ESC-002, ESC-003, RN-04, RN-09/RN-10, RNF-002 y RNF-003.
+Pendientes:
 
-RN-02 ya estaba aprobada en su fila pero no se había contado en el resumen anterior. Las capturas y los subcasos no se cuentan como pruebas principales adicionales.
+- ESC-003: confirmar el ID de solicitud y la fecha de la comprobación complementaria de Carlos. La captura ya muestra el enlace desde el estudiante.
+- RNF-002: enlazar y validar la matriz completa de T24.
+- RNF-003: completar las mediciones requeridas, incluida la del intento rechazado de cancelación de ESC-004.
 
-Para cerrar: completar la ficha de Yael y las evidencias señaladas, mostrar la URL como estudiante en ESC-003, enlazar y validar T24 para RNF-002, completar tiempos de RNF-003, identificar la versión publicada probada y confirmar el vínculo Jira de la observación de interfaz. No se declara T27 Done hasta la validación del Scrum Master.
+Las capturas y subcasos no se cuentan como pruebas principales adicionales. La observación de interfaz del modal de cancelación se mantiene documentada por separado.
 
+El cierre de T27 requiere completar los pendientes, identificar la versión publicada probada, confirmar la trazabilidad de las incidencias y obtener la validación del Scrum Master.
