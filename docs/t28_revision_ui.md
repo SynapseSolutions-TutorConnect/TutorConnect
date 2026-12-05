@@ -1,6 +1,6 @@
 # T28 · TC-44, TC-45 y TC-46
 
-Base: qa, commit 5011eef507a2c3b3982836d83195e0d4aa1dad87.
+Base inicial: qa, commit 5011eef507a2c3b3982836d83195e0d4aa1dad87. Posteriormente se integraron actualizaciones de qa en la rama EdgarCharrez/t28.
 
 ## Cambios
 
@@ -21,12 +21,70 @@ Chrome automatizado, respuestas de Supabase y roles simulados. No son pruebas de
 - Anchos comprobados: 360, 768 y 1440 px.
 - Contraste calculado de texto/fondo: navegación 9.26:1, hover 8.80:1, opción activa 11.41:1, aviso 9.90:1 y recuperación 8.70:1.
 
-## Validación final pendiente
+## Validación manual en Codespace
 
-1. En la rama de T28, abrir Index, activar Offline e intentar iniciar sesión con una cuenta de prueba. Capturar en 360, 768 y 1440 px. Volver a No throttling y pulsar Reintentar; comprobar recuperación y campos conservados. Probar también la carga de carreras en Registro.
-2. Revisar Solicitudes como estudiante y como asesor en los tres anchos; verificar títulos, pestañas y acciones existentes.
-3. Revisar navegación con Estudiante, Profesor y Coordinador; comprobar iconos, opción activa, destinos, teclado, menú móvil y ausencia de opciones no autorizadas.
-4. Adjuntar las capturas reales a TC-44, TC-45 y TC-46. No usar las capturas locales simuladas como evidencia de una ejecución publicada.
-5. Revisar el PR hacia qa y completar el flujo de integración qa → main. GitHub Pages se publica desde main; verificar de nuevo después del despliegue.
+Ambiente: vista previa del Codespace, puerto 8000, rama `EdgarCharrez/t28`.
+Estas evidencias corresponden a la vista previa de la rama; no acreditan un despliegue en GitHub Pages.
+Dimensiones utilizadas: 360 × 900, 768 × 900 y 1440 × 900 px.
 
-No se declara publicada la modificación ni terminadas las subtareas hasta completar su revisión y evidencia.
+### TC-44 · Aviso flotante de conexión
+
+Se ejecutó un intento de inicio de sesión con una cuenta de prueba y la red en Offline.
+El aviso flotante se muestra completo en los tres tamaños, con texto legible y botón Reintentar.
+Las capturas de 768 y 1440 muestran el mensaje posterior a reintentar sin conexión.
+Al volver a No throttling y pulsar Reintentar, aparece el mensaje verde de conexión recuperada.
+El formulario conserva sus campos y permanece en Inicio de sesión.
+
+| Evidencia | Captura |
+|---|---|
+| Aviso flotante, 360 | [Ver captura](capturas/t28/TC-44-aviso-flotante-360.png) |
+| Reintento sin conexión, 768 | [Ver captura](capturas/t28/TC-44-aviso-flotante-768.png) |
+| Reintento sin conexión, 1440 | [Ver captura](capturas/t28/TC-44-aviso-flotante-1440.png) |
+| Recuperación, 1440 | [Ver captura](capturas/t28/TC-44-recuperacion-1440.png) |
+
+`t24Recargar()` en Index consulta las carreras del formulario de Registro.
+La evidencia de TC-44 se obtuvo mediante el botón Iniciar sesión en Offline.
+
+### TC-45 · Títulos en Solicitudes
+
+Las capturas muestran un único título principal y los subtítulos visibles
+«Como estudiante» y «Como asesor».
+Se revisaron ambas secciones en los tres anchos.
+La comprobación `document.documentElement.scrollWidth > window.innerWidth`
+mostró `false` en las capturas.
+
+| Ancho | Como estudiante | Como asesor |
+|---|---|---|
+| 360 | [Captura](capturas/t28/TC-45-solicitudes-360.png) | [Captura](capturas/t28/TC-45-solicitudes-asesor-360.png) |
+| 768 | [Captura](capturas/t28/TC-45-solicitudes-768.png) | [Captura](capturas/t28/TC-45-solicitudes-asesor-768.png) |
+| 1440 | [Captura](capturas/t28/TC-45-solicitudes-1440.png) | [Captura](capturas/t28/TC-45-solicitudes-asesor-1440.png) |
+
+### TC-46 · Navegación por rol
+
+Se capturó Inicio (`panel.html`) con cuentas de Estudiante, Profesor y Coordinador.
+Las imágenes muestran iconos con texto, Inicio resaltado y el menú móvil abierto.
+La comprobación de desbordamiento horizontal mostró `false` en los tres tamaños.
+Edgar confirmó que el enlace Administración abre la pantalla correspondiente
+y que Administración queda resaltada al acceder.
+
+Las capturas de Coordinador corresponden a Inicio, no a `admin.html`.
+Estas evidencias visuales no constituyen una prueba de permisos del servidor.
+
+| Rol | 360 | Menú abierto, 360 | 768 | 1440 |
+|---|---|---|---|---|
+| Estudiante | [Captura](capturas/t28/TC-46-estudiante-360.png) | [Captura](capturas/t28/TC-46-estudiante-menu-360.png) | [Captura](capturas/t28/TC-46-estudiante-768.png) | [Captura](capturas/t28/TC-46-estudiante-1440.png) |
+| Profesor | [Captura](capturas/t28/TC-46-profesor-360.png) | [Captura](capturas/t28/TC-46-profesor-menu-360.png) | [Captura](capturas/t28/TC-46-profesor-768.png) | [Captura](capturas/t28/TC-46-profesor-1440.png) |
+| Coordinador | [Captura](capturas/t28/TC-46-coordinador-panel-360.png) | [Captura](capturas/t28/TC-46-coordinador-panel-menu-360.png) | [Captura](capturas/t28/TC-46-coordinador-panel-768.png) | [Captura](capturas/t28/TC-46-coordinador-panel-1440.png) |
+
+## Pendientes para cierre
+
+- Confirmar la comprobación manual de los demás destinos de navegación,
+  el cierre del menú móvil y el uso del teclado.
+- Confirmar la prueba manual de recuperación de carreras en Registro;
+  la verificación automatizada anterior se conserva como antecedente.
+- Enlazar las evidencias en TC-44, TC-45, TC-46 y el PR #41.
+- Obtener la revisión del PR hacia qa y completar la integración qa → main.
+- Verificar el resultado publicado después del despliegue en GitHub Pages.
+
+Las 22 capturas documentan la ejecución manual descrita.
+No se declara publicado el cambio ni cerradas las subtareas antes de su revisión.
