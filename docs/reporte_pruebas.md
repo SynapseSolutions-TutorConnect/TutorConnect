@@ -4,7 +4,8 @@
 - Tarea: https://sinon-marsh.atlassian.net/browse/TC-29
 - Coordinador del reporte: Edgar Charrez Dothi.
 - Entorno: sitio publicado en GitHub Pages.
-- Versión publicada: pendiente de identificar.
+- Versión evaluada para RNF-002 / matriz T24: main `54486a5` (GitHub Pages), confirmada por el Scrum Master.
+- Alcance de la matriz T24: capturas del 23–25/11/2026. No incluye los cambios posteriores de qa correspondientes a los PR #37, #40 y #44.
 - Evidencias: docs/capturas/pruebas/ y adjuntos de TC-29.
 - Estados: ✅ Aprobada, ❌ Fallida, ⏳ Pendiente.
 - La aprobación final corresponde al Scrum Master.
@@ -40,7 +41,7 @@ Evidencia RN-01: [Rechazo de correo no institucional](capturas/pruebas/RN-01-cor
 | ID | Responsable | Precondiciones | Pasos | Datos usados | Resultado esperado | Resultado obtenido | Estado | Fecha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RNF-001 | Gamaliel Jiménez | Sesión de estudiante2 en GitHub Pages | Intentar lectura y cambios directos; insertar solicitud Aceptada directamente desde consola | Tabla solicitud_asesoria; solicitud 125; franja 135 | Rechazar escritura directa no autorizada en solicitud_asesoria | Insert rechazado con HTTP 403 y código 42501 por RLS; lectura devuelve cero filas y updates no modifican filas. Complementa las pruebas previas de rol y notificaciones | ✅ | 25/11/2026 |
-| RNF-002 | Yael Hernández Jiménez | Matriz y capturas de T24 recuperadas desde qa | Reutilizar la revisión de ocho pantallas en 360, 768 y 1440 px; comprobar enlaces de evidencias | docs/revision_responsive.md y docs/capturas/responsive/ | Diseño adaptable sin desbordamiento horizontal en los tamaños evaluados | Yael reporta cumplimiento responsive; matriz disponible con 51 imágenes enlazadas y 0 archivos faltantes. Pendiente validación del Scrum Master y confirmación de correspondencia con la versión evaluada | ⏳ | Ejecución: 25/11/2026; enlaces verificados: 04/12/2026 |
+| RNF-002 | Edgar Charrez (ejecución T24); Yael Hernández Jiménez (reutilización T27) | Matriz T24 y capturas disponibles; versión evaluada main 54486a5 en GitHub Pages | Reutilizar la matriz de ocho pantallas en 360, 768 y 1440 px y comprobar sus evidencias | docs/revision_responsive.md; capturas del 23–25/11/2026 | Diseño adaptable sin desbordamiento horizontal en los tamaños evaluados | Matriz ejecutada por Edgar y reutilizada por Yael; validada por el Scrum Master mediante PR #38 y confirmación posterior. Los vacíos pendientes de cinco pantallas quedan como observación no bloqueante. No incluye cambios posteriores de qa de los PR #37, #40 y #44 | ✅ | 23–25/11/2026 |
 ### Evidencia de RNF-002
 
 - [Matriz responsive de T24](revision_responsive.md).
@@ -76,9 +77,7 @@ Bugs: ninguno detectado en estos intentos. Pendiente de verificación del Scrum 
 | RN-03, operación complementaria | Solicitud base de la franja 134 | 200 | 472 ms | Cumple ≤ 2000 ms para esta petición | Gamaliel Jiménez | 23/11/2026 |
 | ESC-005, ejecución anterior complementaria | calificar_asesoria | 204 | 611 ms | Cumple para esta petición; no corresponde al caso de tres días | Gamaliel Jiménez | 24/11/2026 |
 | ESC-002 | Yael Hernández Jiménez | Franja libre a más de 24 h; sesiones de dos estudiantes | Solicitar como estudiante2; comprobar Pendiente y Congelado; buscar como estudiante3 | Franja 141; solicitud 137; profesor1; Bases de Datos; 26/11/2026, 07:00–08:00, Virtual | Solicitud Pendiente; franja Congelado y no disponible para otro estudiante | Solicitud 137 Pendiente; franja 141 pasó de Libre a Congelado y dejó de aparecer para estudiante3; solicitar_asesoria respondió en 172 ms | ✅ | 24/11/2026 |
-| ESC-003 | resolver_solicitud | 204 | 245 ms | Cumple para esta petición | Carlos | 25/11/2026 |
-| ESC-005, tres días | calificar_asesoria | 204 | 246 ms | Cumple para esta petición | Gamaliel Jiménez | 25/11/2026 |
-| ESC-004 | Intento de cancelación rechazado | 400 | Pendiente | Falta medición; el botón bloqueado no genera una petición | Gamaliel Jiménez | 23/11/2026 |
+| ESC-003 | Carlos | Solicitud virtual Pendiente y sesiones de asesor y estudiante | Aceptar con URL; comprobar estado Aceptada; entrar como estudiante y desplegar Horario y detalles | Ejecución original: Base de Datos, estudiante2 y profesor1; comprobación complementaria: solicitud 127, Taller de Base de Datos, cita del 30/11/2026 a las 08:00; enlace https://meet.google.com/abc-defg-hij | Solicitud Aceptada y enlace visible para el estudiante | Aceptación registrada; resolver_solicitud respondió HTTP 204 en 245 ms en la ejecución original. La comprobación complementaria de la solicitud 127 muestra la cita Aceptada y el enlace visible desde el estudiante; ID y fecha confirmados por Carlos | ✅ | Ejecución original: 25/11/2026; comprobación complementaria: 27/11/2026 |
 
 Estas mediciones corresponden a peticiones individuales, no al tiempo total
 hasta que el panel estuvo listo. RNF-003 permanece pendiente hasta completar
@@ -217,24 +216,23 @@ resultado esperado, resultado obtenido, captura y prioridad.
 | Modal de cancelación, observación de interfaz | Pendiente de registrar o confirmar ID | Menor | [Confirmación](capturas/pruebas/RN-06-02-confirmacion.png) |
 
 ## 6. Resumen parcial
+## 6. Resumen parcial
 
 | Concepto | Cantidad |
 | --- | ---: |
 | Pruebas principales planificadas | 17 |
-| Aprobadas en ejecución, sujetas a validación del Scrum Master | 14 |
+| Aprobadas en ejecución | 16 |
 | Fallidas en las filas principales | 0 |
-| Pendientes | 3 |
+| Pendientes | 1 |
 
-Comprobación: 14 + 0 + 3 = 17.
+Comprobación: 16 + 0 + 1 = 17.
 
-Aprobadas: ESC-001, ESC-002, ESC-004, ESC-005, RN-01, RN-02, RN-03, RN-04, RN-05, RN-06, RN-07, RN-09/RN-10, RNF-001 y Permisos.
+Aprobadas: ESC-001, ESC-002, ESC-003, ESC-004, ESC-005, RN-01, RN-02, RN-03, RN-04, RN-05, RN-06, RN-07, RN-09/RN-10, RNF-001, RNF-002 y Permisos.
 
-Pendientes:
+Pendiente: RNF-003, por consolidar las evidencias de tiempos y confirmar la cobertura de operaciones con el Scrum Master.
 
-- ESC-003: confirmar el ID de solicitud y la fecha de la comprobación complementaria de Carlos. La captura ya muestra el enlace desde el estudiante.
-- RNF-002: enlazar y validar la matriz completa de T24.
-- RNF-003: completar las mediciones requeridas, incluida la del intento rechazado de cancelación de ESC-004.
+Para ESC-004, la medición del flujo normal no aplica: el botón Cancelar está bloqueado y no genera petición. La llamada por consola comprobó el rechazo del servidor, pero no se midió su tiempo.
 
-Las capturas y subcasos no se cuentan como pruebas principales adicionales. La observación de interfaz del modal de cancelación se mantiene documentada por separado.
+RNF-002 está validada por el Scrum Master. Los estados vacíos pendientes de cinco pantallas se mantienen como observación no bloqueante.
 
-El cierre de T27 requiere completar los pendientes, identificar la versión publicada probada, confirmar la trazabilidad de las incidencias y obtener la validación del Scrum Master.
+El cierre de T27 queda sujeto a completar RNF-003 y a la revisión final del Scrum Master. Los subcasos y las capturas no se cuentan como pruebas principales adicionales.
