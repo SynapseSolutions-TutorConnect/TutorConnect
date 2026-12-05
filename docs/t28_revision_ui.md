@@ -45,6 +45,11 @@ El formulario conserva sus campos y permanece en Inicio de sesión.
 `t24Recargar()` en Index consulta las carreras del formulario de Registro.
 La evidencia de TC-44 se obtuvo mediante el botón Iniciar sesión en Offline.
 
+Registro: Edgar comprobó manualmente el fallo de consulta de carreras
+con Offline mediante t24Recargar(). Al volver a No throttling y pulsar
+Reintentar, desapareció el error y el selector Carrera volvió a mostrar
+opciones. No se envió el formulario.
+
 ### TC-45 · Títulos en Solicitudes
 
 Las capturas muestran un único título principal y los subtítulos visibles
@@ -75,16 +80,21 @@ Estas evidencias visuales no constituyen una prueba de permisos del servidor.
 | Estudiante | [Captura](capturas/t28/TC-46-estudiante-360.png) | [Captura](capturas/t28/TC-46-estudiante-menu-360.png) | [Captura](capturas/t28/TC-46-estudiante-768.png) | [Captura](capturas/t28/TC-46-estudiante-1440.png) |
 | Profesor | [Captura](capturas/t28/TC-46-profesor-360.png) | [Captura](capturas/t28/TC-46-profesor-menu-360.png) | [Captura](capturas/t28/TC-46-profesor-768.png) | [Captura](capturas/t28/TC-46-profesor-1440.png) |
 | Coordinador | [Captura](capturas/t28/TC-46-coordinador-panel-360.png) | [Captura](capturas/t28/TC-46-coordinador-panel-menu-360.png) | [Captura](capturas/t28/TC-46-coordinador-panel-768.png) | [Captura](capturas/t28/TC-46-coordinador-panel-1440.png) |
+Verificación funcional confirmada por Edgar con Estudiante, Profesor y
+Coordinador: el menú móvil abre y cierra, los enlaces llevan al destino
+correcto, Tab y Shift+Tab recorren los controles con foco visible, Enter
+activa las opciones y los enlaces ocultos no reciben foco.
 
-## Pendientes para cierre
+## Estado de la entrega
 
-- Confirmar la comprobación manual de los demás destinos de navegación,
-  el cierre del menú móvil y el uso del teclado.
-- Confirmar la prueba manual de recuperación de carreras en Registro;
-  la verificación automatizada anterior se conserva como antecedente.
-- Enlazar las evidencias en TC-44, TC-45, TC-46 y el PR #41.
-- Obtener la revisión del PR hacia qa y completar la integración qa → main.
-- Verificar el resultado publicado después del despliegue en GitHub Pages.
+Validación manual completada para TC-44, TC-45 y TC-46 en la vista previa
+del Codespace. Se incluyen 22 capturas con enlaces verificados.
 
-Las 22 capturas documentan la ejecución manual descrita.
-No se declara publicado el cambio ni cerradas las subtareas antes de su revisión.
+Pendiente:
+- Enlazar las evidencias en Jira y actualizar el PR #41.
+- Obtener la revisión y aprobación del PR hacia qa.
+- Completar la integración qa → main y verificar GitHub Pages después
+  del despliegue.
+
+No se declara publicado el cambio ni cerradas las subtareas antes de
+la revisión e integración.
