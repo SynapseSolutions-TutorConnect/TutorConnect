@@ -15,8 +15,8 @@
 | ID | Responsable | Precondiciones | Pasos | Datos usados | Resultado esperado | Resultado obtenido | Estado | Fecha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ESC-001 | Edgar | Correo nuevo; incógnito y sin sesión | Completar registro, crear cuenta y comprobar panel y perfil | M. S.; l252005**@pachuca.tecnm.mx; matrícula 252005**; Sistemas Computacionales; semestre 7 | Cuenta creada, rol Estudiante y redirección al panel | Cuenta creada; acceso directo sin confirmación por correo; perfil con los datos y rol Estudiante | ✅ | 20/11/2026 |
-| ESC-002 | Yael | Franja libre y dos estudiantes | Solicitar; comprobar Pendiente y Congelado; buscar con el segundo estudiante | Bases de Datos, 26/11/2026, 07:00; faltan IDs y usuarios de la ficha | Pendiente, franja Congelado y oculta al otro estudiante | Capturas recibidas muestran la transición y búsqueda sin coincidencias; falta ficha con fecha, usuarios, IDs y revisión cruzada | ⏳ | Pendiente de confirmar por ejecutor |
-| ESC-003 | Carlos | Solicitud virtual Pendiente en el sitio publicado | Aceptar con URL; revisar la cita como estudiante | estudiante2 y profesor1; Base de Datos; URL de prueba meet.google.com/abc-defg-hij | Aceptada y enlace visible para el estudiante | Aceptación y URL visibles como asesor; resolver_solicitud 204 en 245 ms. La captura del estudiante tiene Horario y detalles cerrado: falta mostrar el enlace | ⏳ | Parcial: 25/11/2026 |
+| ESC-002 | Yael Hernández Jiménez | Franja libre a más de 24 h; sesiones de dos estudiantes | Solicitar como estudiante2; comprobar Pendiente y Congelado; buscar como estudiante3 | Franja 141; solicitud 137; profesor1; Bases de Datos; 26/11/2026, 07:00–08:00, Virtual | Solicitud Pendiente; franja Congelado y no disponible para otro estudiante | Solicitud 137 Pendiente; franja 141 pasó de Libre a Congelado y dejó de aparecer para estudiante3; solicitar_asesoria respondió en 172 ms | ✅ | 24/11/2026 |
+| ESC-003 | Carlos | Solicitud virtual Pendiente y sesiones de asesor y estudiante | Aceptar con URL; comprobar estado Aceptada; entrar como estudiante y desplegar Horario y detalles | Ejecución original: Base de Datos, estudiante2 y profesor1; comprobación complementaria: solicitud 127, Taller de Base de Datos, cita del 30/11/2026 a las 08:00; enlace https://meet.google.com/abc-defg-hij | Solicitud Aceptada y enlace visible para el estudiante | Aceptación registrada; resolver_solicitud respondió HTTP 204 en 245 ms en la ejecución original. La comprobación complementaria de la solicitud 127 muestra la cita Aceptada y el enlace visible desde el estudiante; ID y fecha confirmados por Carlos | ✅ | Ejecución original: 25/11/2026; comprobación complementaria: 27/11/2026 |
 | ESC-004 | Gamaliel Jiménez | Solicitud 102 Aceptada, prevista para el 24/11/2026 a las 10:00, aproximadamente 12 h después de la prueba | Revisar Cancelar en Próximas e intentar cancelar_asesoria(102) desde consola | Solicitud 102; franja 133 | Cancelación bloqueada con aviso del límite de 48 h | Botón deshabilitado con tooltip; RPC rechazado con HTTP 400 y mensaje «Solo se puede cancelar con al menos 48 horas de anticipación.» | ✅ | 23/11/2026 |
 | ESC-005 | Gamaliel Jiménez | Solicitud 138 Realizada del 22/11/2026 a las 08:00, sin evaluar | Consultar promedio; calificar con 4 estrellas a los tres días; consultar evaluación y promedio posterior | Solicitud 138; franja 165; evaluación 17; profesor1 | Evaluación sin texto a los tres días y promedio recalculado | Calificación 4 registrada; calificar_asesoria 204 en 246 ms; evaluaciones de 7 a 8 y promedio mostrado 4.1 antes y después | ✅ | 25/11/2026 |
 
@@ -42,6 +42,9 @@ Evidencia RN-01: [Rechazo de correo no institucional](capturas/pruebas/RN-01-cor
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RNF-001 | Gamaliel Jiménez | Sesión de estudiante2 en GitHub Pages | Intentar lectura y cambios directos; insertar solicitud Aceptada directamente desde consola | Tabla solicitud_asesoria; solicitud 125; franja 135 | Rechazar escritura directa no autorizada en solicitud_asesoria | Insert rechazado con HTTP 403 y código 42501 por RLS; lectura devuelve cero filas y updates no modifican filas. Complementa las pruebas previas de rol y notificaciones | ✅ | 25/11/2026 |
 | RNF-002 | Edgar Charrez (ejecución T24); Yael Hernández Jiménez (reutilización T27) | Matriz T24 y capturas disponibles; versión evaluada main 54486a5 en GitHub Pages | Reutilizar la matriz de ocho pantallas en 360, 768 y 1440 px y comprobar sus evidencias | docs/revision_responsive.md; capturas del 23–25/11/2026 | Diseño adaptable sin desbordamiento horizontal en los tamaños evaluados | Matriz ejecutada por Edgar y reutilizada por Yael; validada por el Scrum Master mediante PR #38 y confirmación posterior. Los vacíos pendientes de cinco pantallas quedan como observación no bloqueante. No incluye cambios posteriores de qa de los PR #37, #40 y #44 | ✅ | 23–25/11/2026 |
+| RNF-003 | Yael, con mediciones de Edgar, Carlos y Gamaliel | Network abierto y sin limitación de velocidad | Consolidar HTTP y duración de las peticiones medidas; excluir ESC-004 según confirmación del Scrum Master | Tabla de mediciones inferior | Cada operación medida ≤ 2000 ms | Registro 1090 y 297 ms; solicitar_asesoria 172 ms; resolver_solicitud 245 ms; calificar_asesoria 246 ms. Todas cumplen. ESC-004 No aplica: botón bloqueado sin petición; llamada por consola sin tiempo medido. Confirmado por el Scrum Master en TC-57 | ✅ | Ejecuciones: 20–25/11/2026 |
+| Permisos | Edgar Charrez | Sesión de Estudiante con autorización de asesor; materia de prueba ID 47 activa | Intentar abrir admin.html, consultar reporte_materias y crear, editar y desactivar una materia desde la consola del sitio publicado | Materia PRUEBA_T27_EDITAR_DESACTIVAR, ID 47; carrera ID 1; reporte del 01/11/2026 al 30/11/2026 | Acceso y operaciones administrativas no autorizadas bloqueados | admin.html redirigió al Panel; reporte rechazado con «Solo el coordinador puede ver reportes»; creación rechazada por permisos; edición conservó el nombre original y desactivación conservó estado_activo=true | ✅ | 23/11/2026 |
+
 ### Evidencia de RNF-002
 
 - [Matriz responsive de T24](revision_responsive.md).
@@ -49,9 +52,7 @@ Evidencia RN-01: [Rechazo de correo no institucional](capturas/pruebas/RN-01-cor
 - [Ficha de Yael](resultados_yael_t27.md).
 
 Comprobación del 04/12/2026: 51 imágenes enlazadas y 0 archivos faltantes.
-Pendiente de validación del Scrum Master.
-| RNF-003 | Yael, con mediciones de Edgar, Carlos y Gamaliel | Network abierto y sin limitación de velocidad | Registrar petición, HTTP y tiempo de las operaciones de los cinco escenarios | Ver tabla de mediciones inferior | Cada operación medida ≤ 2000 ms | Registro 1090 y 297 ms; solicitar_asesoria 172 ms; resolver_solicitud 245 ms; calificar_asesoria a tres días 246 ms. Falta completar cobertura, fechas y evidencia de ESC-004 | ⏳ | Parcial: 20–25/11/2026; fecha de Yael pendiente |
-| Permisos | Edgar Charrez | Sesión de Estudiante con autorización de asesor; materia de prueba ID 47 activa | Intentar abrir admin.html, consultar reporte_materias y crear, editar y desactivar una materia desde la consola del sitio publicado | Materia PRUEBA_T27_EDITAR_DESACTIVAR, ID 47; carrera ID 1; reporte del 01/11/2026 al 30/11/2026 | Acceso y operaciones administrativas no autorizadas bloqueados | admin.html redirigió al Panel; reporte rechazado con «Solo el coordinador puede ver reportes»; creación rechazada por permisos; edición conservó el nombre original y desactivación conservó estado_activo=true | ✅ | 23/11/2026 |
+Validada por el Scrum Master.
 
 ### Evidencias de Permisos
 
@@ -74,14 +75,16 @@ Bugs: ninguno detectado en estos intentos. Pendiente de verificación del Scrum 
 | --- | --- | --- | --- | --- | --- | --- |
 | ESC-001 | signup | 200 | 1090 ms | Cumple ≤ 2000 ms | Edgar | 20/11/2026 |
 | ESC-001 | registrar_perfil | 204 | 297 ms | Cumple ≤ 2000 ms | Edgar | 20/11/2026 |
-| RN-03, operación complementaria | Solicitud base de la franja 134 | 200 | 472 ms | Cumple ≤ 2000 ms para esta petición | Gamaliel Jiménez | 23/11/2026 |
-| ESC-005, ejecución anterior complementaria | calificar_asesoria | 204 | 611 ms | Cumple para esta petición; no corresponde al caso de tres días | Gamaliel Jiménez | 24/11/2026 |
-| ESC-002 | Yael Hernández Jiménez | Franja libre a más de 24 h; sesiones de dos estudiantes | Solicitar como estudiante2; comprobar Pendiente y Congelado; buscar como estudiante3 | Franja 141; solicitud 137; profesor1; Bases de Datos; 26/11/2026, 07:00–08:00, Virtual | Solicitud Pendiente; franja Congelado y no disponible para otro estudiante | Solicitud 137 Pendiente; franja 141 pasó de Libre a Congelado y dejó de aparecer para estudiante3; solicitar_asesoria respondió en 172 ms | ✅ | 24/11/2026 |
-| ESC-003 | Carlos | Solicitud virtual Pendiente y sesiones de asesor y estudiante | Aceptar con URL; comprobar estado Aceptada; entrar como estudiante y desplegar Horario y detalles | Ejecución original: Base de Datos, estudiante2 y profesor1; comprobación complementaria: solicitud 127, Taller de Base de Datos, cita del 30/11/2026 a las 08:00; enlace https://meet.google.com/abc-defg-hij | Solicitud Aceptada y enlace visible para el estudiante | Aceptación registrada; resolver_solicitud respondió HTTP 204 en 245 ms en la ejecución original. La comprobación complementaria de la solicitud 127 muestra la cita Aceptada y el enlace visible desde el estudiante; ID y fecha confirmados por Carlos | ✅ | Ejecución original: 25/11/2026; comprobación complementaria: 27/11/2026 |
+| ESC-002 | solicitar_asesoria | 200 | 172 ms | Cumple ≤ 2000 ms | Yael | 24/11/2026 |
+| ESC-003 | resolver_solicitud | 204 | 245 ms | Cumple ≤ 2000 ms; ejecución original | Carlos | 25/11/2026 |
+| ESC-004 | Cancelación bloqueada en interfaz | No aplica | No aplica | El botón bloqueado no envía petición. La llamada forzada desde consola devuelve 400, sin medición de tiempo | Gamaliel Jiménez | 23/11/2026 |
+| ESC-005 | calificar_asesoria | 204 | 246 ms | Cumple ≤ 2000 ms; evaluación a tres días | Gamaliel Jiménez | 25/11/2026 |
+| RN-03, complementaria | Solicitud base de franja 134 | 200 | 472 ms | Cumple para esta petición | Gamaliel Jiménez | 23/11/2026 |
+| ESC-005, anterior complementaria | calificar_asesoria | 204 | 611 ms | No corresponde al caso de tres días | Gamaliel Jiménez | 24/11/2026 |
 
-Estas mediciones corresponden a peticiones individuales, no al tiempo total
-hasta que el panel estuvo listo. RNF-003 permanece pendiente hasta completar
-las mediciones requeridas de los cinco escenarios.
+Las mediciones corresponden a peticiones individuales, no al tiempo total de carga de la pantalla.
+RNF-003 aprobado conforme a la confirmación del Scrum Master en [TC-57](https://sinon-marsh.atlassian.net/browse/TC-57).
+Los 245 ms corresponden a la ejecución original de ESC-003; la captura complementaria de la solicitud 127 del 27/11 acredita el enlace visible y no una nueva medición.
 
 ## 4. Evidencias
 ### RN-02
@@ -171,17 +174,17 @@ Los informes de los ejecutores se conservan como anexos:
 [Complemento de Gamaliel](t27_gamaliel_resultados.md) y
 [Revisión de evidencias y pendientes](t27_revision_evidencias_26nov.md).
 
-Carlos declara revisión cruzada de las funciones probadas. Gamaliel declara revisión cruzada. Yael debe completar su ficha de ejecución y confirmar esa condición. Las aprobaciones de este reporte representan resultados de ejecución, no el cierre administrativo del Scrum Master.
+Carlos declara revisión cruzada de las funciones probadas. Gamaliel declara revisión cruzada. Yael completó su ficha y confirmó que no programó las funciones evaluadas. Las aprobaciones de este reporte representan resultados de ejecución, no el cierre administrativo del Scrum Master.
 
-- ESC-003: [Aceptación](capturas/pruebas/ESC-003-02-aceptacion-con-url.png), [URL como asesor](capturas/pruebas/ESC-003-02-01-aceptacion-con-url.png), [Vista del estudiante, detalles aún cerrados](capturas/pruebas/ESC-003-03-enlace-visible-estudiante.png), [245 ms](capturas/pruebas/ESC-003-04-tiempo-network.png).
+- ESC-003: [Aceptación](capturas/pruebas/ESC-003-02-aceptacion-con-url.png), [URL como asesor](capturas/pruebas/ESC-003-02-01-aceptacion-con-url.png), [Enlace visible desde el estudiante, solicitud 127](capturas/pruebas/ESC-003-03-enlace-visible-estudiante.png), [245 ms](capturas/pruebas/ESC-003-04-tiempo-network.png).
 - RN-05: [Pendiente inicial](capturas/pruebas/RN-05-01-pendiente-inicio-menor-24h.png), [Caducada](capturas/pruebas/RN-05-02-solicitud-caducada.png).
 - RN-07: [Evaluación dentro de plazo](capturas/pruebas/RN-07-01-calificacion-dentro-7-dias.png), [Repetición rechazada](capturas/pruebas/RN-07-02-segunda-calificacion-rechazada.png), [Fuera de plazo](capturas/pruebas/RN-07-03-calificacion-fuera-plazo-rechazada.png), [Formulario sin texto](capturas/pruebas/RN-07-04-formulario-sin-texto.png).
 - ESC-005 a tres días: [Datos preparados](capturas/pruebas/ESC-005-3D-00-datos-preparados.png), [Promedio antes](capturas/pruebas/ESC-005-3D-01-promedio-antes.png), [Cita del 22/11](capturas/pruebas/ESC-005-3D-02-boton-calificar.png), [Evaluación y 246 ms](capturas/pruebas/ESC-005-3D-03-evaluada.png), [Promedio después](capturas/pruebas/ESC-005-3D-04-promedio-despues.png), [Evaluación 17 de solicitud 138](capturas/pruebas/ESC-005-3D-05-evaluacion-138.png).
 - RNF-001: [Rechazo de inserción en solicitud_asesoria](capturas/pruebas/RNF-001-03-solicitud-asesoria.png).
 - ESC-002: [Libre](capturas/pruebas/ESC-002-01-franja-libre.jpeg), [Pendiente](capturas/pruebas/ESC-002-02-solicitud-pendiente.jpeg), [Congelada](capturas/pruebas/ESC-002-03-franja-congelada.jpeg), [Búsqueda del segundo estudiante](capturas/pruebas/ESC-002-04-no-disponible-segundo-estudiante.jpeg), [172 ms](capturas/pruebas/ESC-002-05-tiempo-network.jpeg).
-- RN-04: [Primera reserva](capturas/pruebas/RN-04-01-primera-reserva.jpeg), [Segunda rechazada](capturas/pruebas/RN-04-02-segunda-reserva-rechazada.jpeg), [Liberación por rechazo, identificación pendiente](capturas/pruebas/RN-04-03-franja-liberada-por-rechazo.jpeg), [Liberación por cancelación, identificación pendiente](capturas/pruebas/RN-04-04-franja-liberada-por-cancelacion.jpeg).
-- RN-09/RN-10: [Historial Sin registro, falta acreditar 48 h](capturas/pruebas/RN-09-01-cita-sin-registro.jpeg), [Bloqueo de publicación](capturas/pruebas/RN-10-01-publicacion-menor-24h.jpeg), [Búsqueda vacía, insuficiente por sí sola para el límite de solicitud](capturas/pruebas/RN-10-02-solicitud-menor-24h.jpeg).
-- RNF-002: [Panel móvil complementario](capturas/pruebas/RNF-002-01-responsive-movil.jpeg). Falta enlazar y validar la matriz completa de T24; una captura no la sustituye.
+- RN-04: [Primera reserva](capturas/pruebas/RN-04-01-primera-reserva.jpeg), [Segunda rechazada](capturas/pruebas/RN-04-02-segunda-reserva-rechazada.jpeg), [Liberación por rechazo, franja 172](capturas/pruebas/RN-04-03-franja-liberada-por-rechazo.jpeg), [Liberación por cancelación, franja 172](capturas/pruebas/RN-04-04-franja-liberada-por-cancelacion.jpeg).
+- RN-09/RN-10: [Historial Sin registro con horario desplegado](capturas/pruebas/RN-09-01-cita-sin-registro.jpeg), [Bloqueo de publicación](capturas/pruebas/RN-10-01-publicacion-menor-24h.jpeg), [Rechazo explícito de solicitud con menos de 24 h](capturas/pruebas/RN-10-02-solicitud-menor-24h.jpeg).
+- RNF-002: [Panel móvil complementario](capturas/pruebas/RNF-002-01-responsive-movil.jpeg). Complementa la [matriz T24 validada](revision_responsive.md).
 
 La fecha UTC de la evaluación 17 (26/11/2026 02:57) corresponde al 25/11/2026 en Ciudad de México, coherente con la ficha de Gamaliel. Los datos personales de ESC-001 permanecen enmascarados.
 ### Actualización de evidencias de Yael — 03/12/2026
@@ -196,7 +199,7 @@ Las capturas actualizadas muestran la liberación tras ambos estados, la cita Si
 
 ESC-002, RN-04 y RN-09/RN-10 quedan aprobadas en ejecución, sujetas a validación del Scrum Master. Esta actualización sustituye las observaciones anteriores sobre evidencia faltante de esos casos.
 
-RNF-002 permanece pendiente de enlazar y validar la matriz completa de T24. RNF-003 permanece pendiente de completar la cobertura de mediciones.
+RNF-002 está validada mediante la matriz T24. RNF-003 está confirmada por el Scrum Master; véase la tabla de mediciones.
 
 
 ## 5. Bugs
@@ -206,7 +209,7 @@ el botón que permite conservar la cita dice «Cancelar», lo que resulta ambigu
 Se propone «No, mantener». Pendiente de confirmar o crear el Bug en Jira y enlazarlo a TC-29.
 Esta observación no cambia el resultado de la regla temporal RN-06.
 
-Esto no implica que las pruebas pendientes estén aprobadas.
+La observación de interfaz se registra separada de las 17 pruebas principales.
 
 Por cada fila fallida se registrará el Bug enlazado en Jira, con pasos,
 resultado esperado, resultado obtenido, captura y prioridad.
@@ -215,24 +218,23 @@ resultado esperado, resultado obtenido, captura y prioridad.
 | --- | --- | --- | --- |
 | Modal de cancelación, observación de interfaz | Pendiente de registrar o confirmar ID | Menor | [Confirmación](capturas/pruebas/RN-06-02-confirmacion.png) |
 
-## 6. Resumen parcial
-## 6. Resumen parcial
+## 6. Resumen final de ejecución
 
 | Concepto | Cantidad |
 | --- | ---: |
 | Pruebas principales planificadas | 17 |
-| Aprobadas en ejecución | 16 |
+| Aprobadas en ejecución | 17 |
 | Fallidas en las filas principales | 0 |
-| Pendientes | 1 |
+| Pendientes de ejecución | 0 |
 
-Comprobación: 16 + 0 + 1 = 17.
+Comprobación: 17 + 0 + 0 = 17.
 
-Aprobadas: ESC-001, ESC-002, ESC-003, ESC-004, ESC-005, RN-01, RN-02, RN-03, RN-04, RN-05, RN-06, RN-07, RN-09/RN-10, RNF-001, RNF-002 y Permisos.
+Aprobadas: ESC-001, ESC-002, ESC-003, ESC-004, ESC-005, RN-01, RN-02, RN-03, RN-04, RN-05, RN-06, RN-07, RN-09/RN-10, RNF-001, RNF-002, RNF-003 y Permisos.
 
-Pendiente: RNF-003, por consolidar las evidencias de tiempos y confirmar la cobertura de operaciones con el Scrum Master.
+ESC-003 y RNF-003 confirmados por el Scrum Master en [TC-57](https://sinon-marsh.atlassian.net/browse/TC-57).
+ESC-004 no tiene medición de rendimiento: el botón bloqueado no envía petición y la llamada forzada por consola no fue cronometrada.
+RNF-002 está validada; los vacíos pendientes de cinco pantallas son una observación no bloqueante.
 
-Para ESC-004, la medición del flujo normal no aplica: el botón Cancelar está bloqueado y no genera petición. La llamada por consola comprobó el rechazo del servidor, pero no se midió su tiempo.
+El cierre administrativo de TC-57 y TC-29 requiere integrar este reporte a qa mediante PR y la revisión de Gamaliel.
+Los subcasos y las capturas no se cuentan como pruebas principales adicionales.
 
-RNF-002 está validada por el Scrum Master. Los estados vacíos pendientes de cinco pantallas se mantienen como observación no bloqueante.
-
-El cierre de T27 queda sujeto a completar RNF-003 y a la revisión final del Scrum Master. Los subcasos y las capturas no se cuentan como pruebas principales adicionales.
