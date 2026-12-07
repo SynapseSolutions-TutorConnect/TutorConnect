@@ -1,0 +1,101 @@
+/* =====================================================================
+   css/t28-visual.css · Propuesta visual (solo estilos)
+   - Mascota (erizo): login, Inicio y estados vacíos.
+   - Color por estado en las tarjetas de citas (borde izquierdo).
+   - Microinteracciones: tarjetas que se elevan, botones suaves y foco
+     visible para teclado.
+   Todo se desactiva con «reducir movimiento».
+   ===================================================================== */
+
+/* ---------- Mascota ---------- */
+.t28-erizo { display: block; overflow: visible; }
+.t28-erizo .t28-pata { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); transform-box: fill-box; transform-origin: center; }
+.t28-erizo .t28-pupilas { transition: transform .2s ease-out; }
+.t28-erizo .t28-ojos { transform-box: fill-box; transform-origin: center; animation: t28-parpadeo 5s infinite; }
+
+/* Se tapa los ojos al escribir la contraseña */
+.t28-erizo.t28-tapado .t28-pata--izq { transform: translate(8px, -36px) rotate(-12deg); }
+.t28-erizo.t28-tapado .t28-pata--der { transform: translate(-8px, -36px) rotate(12deg); }
+.t28-erizo.t28-tapado .t28-ojos { animation: none; }
+.t28-erizo.t28-tapado .t28-boca { d: path("M75 109 q5 3 10 0"); }
+
+/* Saludo: mueve una pata */
+.t28-erizo.t28-saluda .t28-pata--der { animation: t28-saludo 1.2s ease-in-out 2; }
+
+/* Dormido: respira y flotan las zZ */
+.t28-erizo--dormido { animation: t28-respira 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.t28-erizo--dormido .t28-zz text { animation: t28-zz 2.4s ease-in-out infinite; }
+.t28-erizo--dormido .t28-zz text + text { animation-delay: .6s; }
+
+@keyframes t28-parpadeo { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes t28-saludo {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  30% { transform: translate(12px, -46px) rotate(-20deg); }
+  50% { transform: translate(16px, -50px) rotate(10deg); }
+  70% { transform: translate(12px, -46px) rotate(-20deg); }
+}
+@keyframes t28-respira { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes t28-zz { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+
+/* Login */
+.t28-erizo-login { display: flex; justify-content: center; margin-bottom: .75rem; }
+.t28-erizo-login .t28-erizo { width: 128px; height: auto; filter: drop-shadow(0 6px 10px rgba(27, 57, 106, .18)); }
+@media (max-width: 640px) { .t28-erizo-login .t28-erizo { width: 88px; } }
+
+/* Inicio */
+.t28-tarjeta-saludo { position: relative; padding-right: 6.5rem !important; }
+.t28-erizo-panel { position: absolute; top: .75rem; right: .75rem; width: 84px; height: auto; }
+@media (max-width: 380px) {
+  .t28-tarjeta-saludo { padding-right: 1.5rem !important; }
+  .t28-erizo-panel { position: static; width: 64px; margin-bottom: .5rem; }
+}
+
+/* Estados vacíos */
+.t28-vacio:not(.hidden) { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.t28-vacio .t28-erizo { width: 76px; height: auto; opacity: .95; }
+.t28-vacio--pequeno .t28-erizo { width: 52px; }
+
+/* ---------- Color por estado (tarjetas de citas) ---------- */
+[data-t28-estado] { border-left-width: 4px !important; border-left-style: solid !important; }
+[data-t28-estado="Pendiente"]           { border-left-color: #F59E0B !important; }
+[data-t28-estado="Aceptada"]            { border-left-color: #16A34A !important; }
+[data-t28-estado="Realizada"],
+[data-t28-estado="Evaluada"]            { border-left-color: #2563EB !important; }
+[data-t28-estado="Rechazada"]           { border-left-color: #E11D48 !important; }
+[data-t28-estado="Caducada"]            { border-left-color: #EA580C !important; }
+[data-t28-estado="Cancelada"],
+[data-t28-estado="No realizada"],
+[data-t28-estado="Cerrada sin evaluar"] { border-left-color: #94A3B8 !important; }
+[data-t28-estado="Sin registro"]        { border-left-color: #CBD5E1 !important; }
+
+/* ---------- Microinteracciones ---------- */
+[data-t28-estado],
+#accesos a,
+#proximas > div {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+[data-t28-estado]:hover,
+#accesos a:hover,
+#proximas > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, .25);
+}
+
+button, [role="button"], a.rounded-lg, a.rounded-xl {
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+button:not(:disabled):active { transform: scale(.98); }
+
+[data-pestana] { transition: color .15s ease; }
+[data-pestana]:hover { color: #1B396A; }
+
+/* Foco visible solo con teclado */
+:focus-visible { outline: 3px solid #60A5FA; outline-offset: 2px; border-radius: 6px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+
+/* ---------- Reducir movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .t28-erizo, .t28-erizo * { animation: none !important; transition: none !important; }
+  [data-t28-estado]:hover, #accesos a:hover, #proximas > div:hover { transform: none; }
+  button:not(:disabled):active { transform: none; }
+}
