@@ -394,13 +394,22 @@ async function iniciarReportes() {
     locale: 'es',
     dateFormat: 'Y-m-d', // Valor interno para Supabase (YYYY-MM-DD)
     altInput: true,
-    altFormat: 'd/m/Y',  // Formato visual nacional (DD/MM/AAAA)
+    altFormat: 'd/m/Y',  // Formato visual nacional (DD/MM/AAAA)  
     onChange: () => marcarBotonActivo(''),
   };
 
   const fpDesde = flatpickr(inputDesde, configCalendario);
   const fpHasta = flatpickr(inputHasta, configCalendario);
 
+  // Enlaza los <label> con los inputs visibles de Flatpickr (evita el aviso en F12)
+  if (fpDesde.altInput) {
+    fpDesde.altInput.id = 'reporte-desde-visible';
+    document.querySelector('label[for="reporte-desde"]')?.setAttribute('for', 'reporte-desde-visible');
+  }
+  if (fpHasta.altInput) {
+    fpHasta.altInput.id = 'reporte-hasta-visible';
+    document.querySelector('label[for="reporte-hasta"]')?.setAttribute('for', 'reporte-hasta-visible');
+  }
   botonesRapidos.forEach((btn) => {
     btn.addEventListener('click', () => {
       const tipo = btn.dataset.periodo;
