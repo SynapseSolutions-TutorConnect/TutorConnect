@@ -14,7 +14,7 @@
 
 | ID | Responsable | Precondiciones | Pasos | Datos usados | Resultado esperado | Resultado obtenido | Estado | Fecha |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ESC-001 | Edgar | Correo nuevo; incógnito y sin sesión | Completar registro, crear cuenta y comprobar panel y perfil | M. S.; l252005**@pachuca.tecnm.mx; matrícula 252005**; Sistemas Computacionales; semestre 7 | Cuenta creada, rol Estudiante y redirección al panel | Cuenta creada; acceso directo sin confirmación por correo; perfil con los datos y rol Estudiante | ✅ | 20/11/2026 |
+| ESC-001 | Edgar | Correo nuevo; incógnito y sin sesión | Completar registro, crear cuenta y comprobar panel y perfil | M. S.; `l25******@pachuca.tecnm.mx`; matrícula `25******`; Sistemas Computacionales; semestre 7 | Cuenta creada, rol Estudiante y redirección al panel | Cuenta creada; acceso directo sin confirmación por correo; perfil con los datos y rol Estudiante | ✅ | 20/11/2026 |
 | ESC-002 | Yael Hernández Jiménez | Franja libre a más de 24 h; sesiones de dos estudiantes | Solicitar como estudiante2; comprobar Pendiente y Congelado; buscar como estudiante3 | Franja 141; solicitud 137; profesor1; Bases de Datos; 26/11/2026, 07:00–08:00, Virtual | Solicitud Pendiente; franja Congelado y no disponible para otro estudiante | Solicitud 137 Pendiente; franja 141 pasó de Libre a Congelado y dejó de aparecer para estudiante3; solicitar_asesoria respondió en 172 ms | ✅ | 24/11/2026 |
 | ESC-003 | Carlos | Solicitud virtual Pendiente y sesiones de asesor y estudiante | Aceptar con URL; comprobar estado Aceptada; entrar como estudiante y desplegar Horario y detalles | Ejecución original: Base de Datos, estudiante2 y profesor1; comprobación complementaria: solicitud 127, Taller de Base de Datos, cita del 30/11/2026 a las 08:00; enlace https://meet.google.com/abc-defg-hij | Solicitud Aceptada y enlace visible para el estudiante | Aceptación registrada; resolver_solicitud respondió HTTP 204 en 245 ms en la ejecución original. La comprobación complementaria de la solicitud 127 muestra la cita Aceptada y el enlace visible desde el estudiante; ID y fecha confirmados por Carlos | ✅ | Ejecución original: 25/11/2026; comprobación complementaria: 27/11/2026 |
 | ESC-004 | Gamaliel Jiménez | Solicitud 102 Aceptada, prevista para el 24/11/2026 a las 10:00, aproximadamente 12 h después de la prueba | Revisar Cancelar en Próximas e intentar cancelar_asesoria(102) desde consola | Solicitud 102; franja 133 | Cancelación bloqueada con aviso del límite de 48 h | Botón deshabilitado con tooltip; RPC rechazado con HTTP 400 y mensaje «Solo se puede cancelar con al menos 48 horas de anticipación.» | ✅ | 23/11/2026 |
@@ -66,7 +66,7 @@ Ejecutado sobre https://synapsesolutions-tutorconnect.github.io/TutorConnect/.
 
 En edición y desactivación se comprobó el estado posterior de la materia; no se interpretó la respuesta HTTP como prueba suficiente de modificación.
 
-Bugs: ninguno detectado en estos intentos. Pendiente de verificación del Scrum Master.
+Bugs: ninguno detectado en estos intentos. Validada por el Scrum Master.
 
 
 ### Mediciones por petición
@@ -87,6 +87,7 @@ RNF-003 aprobado conforme a la confirmación del Scrum Master en [TC-57](https:/
 Los 245 ms corresponden a la ejecución original de ESC-003; la captura complementaria de la solicitud 127 del 27/11 acredita el enlace visible y no una nueva medición.
 
 ## 4. Evidencias
+
 ### RN-02
 
 Ejecutora: Ximena Alcantara Omaña. Fecha: 20/11/2026.
@@ -101,15 +102,14 @@ en SQL Editor, simulando usuarios dentro de transacciones con rollback.
 - [Publicación sin aprobación rechazada](capturas/pruebas/RN-02-3a-sql-sin-aprobacion.png)
 - [Publicación de otra materia rechazada](capturas/pruebas/RN-02-3b-sql-otra-materia.png)
 
-Resultado aprobado reportado por la ejecutora, pendiente de validación
-del Scrum Master y confirmación de revisión cruzada.
+Resultado aprobado reportado por la ejecutora. Validada por el Scrum Master.
 Bugs reportados: ninguno.
 ### Pruebas aportadas por Gamaliel Jiménez
 
 Ambiente reportado: GitHub Pages de TutorConnect y Supabase.
 Usuarios: estudiante2, profesor1 y profesor2.
 Datos de prueba identificados como «T27 · …».
-Revisión cruzada declarada por el ejecutor; pendiente de verificación del Scrum Master.
+Revisión cruzada declarada por el ejecutor. Validada por el Scrum Master.
 
 #### ESC-004
 
@@ -163,16 +163,13 @@ Las cuatro capturas de ESC-001 tienen los datos personales cubiertos
 con rectángulos sólidos. Se conservaron los resultados y tiempos visibles.
 
 Ejecución realizada con M. S.,
-l252005**@pachuca.tecnm.mx.
+`l25******@pachuca.tecnm.mx`.
 
 Evidencias también adjuntas en TC-29.
 
 ### Evidencias nuevas recibidas el 26/11/2026
 
-Los informes de los ejecutores se conservan como anexos:
-[Resultados de Carlos](t27_carlos_resultados.md),
-[Complemento de Gamaliel](t27_gamaliel_resultados.md) y
-[Revisión de evidencias y pendientes](t27_revision_evidencias_26nov.md).
+Los resultados de los ejecutores se consolidan en las tablas de este reporte y en las evidencias enlazadas a continuación.
 
 Carlos declara revisión cruzada de las funciones probadas. Gamaliel declara revisión cruzada. Yael completó su ficha y confirmó que no programó las funciones evaluadas. Las aprobaciones de este reporte representan resultados de ejecución, no el cierre administrativo del Scrum Master.
 
@@ -197,26 +194,24 @@ La ficha completa los datos de ESC-002 y aclara que la concurrencia de RN-04 cor
 
 Las capturas actualizadas muestran la liberación tras ambos estados, la cita Sin registro con su horario desplegado y el rechazo explícito de solicitud con menos de 24 horas. La publicación se intentó con 12 h 45 min de anticipación.
 
-ESC-002, RN-04 y RN-09/RN-10 quedan aprobadas en ejecución, sujetas a validación del Scrum Master. Esta actualización sustituye las observaciones anteriores sobre evidencia faltante de esos casos.
+ESC-002, RN-04 y RN-09/RN-10 quedan aprobadas en ejecución y validadas por el Scrum Master. Esta actualización sustituye las observaciones anteriores sobre evidencia faltante de esos casos.
 
 RNF-002 está validada mediante la matriz T24. RNF-003 está confirmada por el Scrum Master; véase la tabla de mediciones.
 
 
 ## 5. Bugs
 
-Gamaliel reportó una incidencia menor de interfaz: en el modal de cancelación,
-el botón que permite conservar la cita dice «Cancelar», lo que resulta ambiguo.
-Se propone «No, mantener». Pendiente de confirmar o crear el Bug en Jira y enlazarlo a TC-29.
-Esta observación no cambia el resultado de la regla temporal RN-06.
+Gamaliel reportó una incidencia menor de interfaz: el botón «Cancelar» del modal de cancelación era ambiguo porque permitía conservar la cita.
 
-La observación de interfaz se registra separada de las 17 pruebas principales.
+Según la confirmación del Scrum Master, esta incidencia corresponde a [TC-60](https://sinon-marsh.atlassian.net/browse/TC-60), fue corregida mediante el [PR #41](https://github.com/SynapseSolutions-TutorConnect/TutorConnect/pull/41) y verificada por Yael en CP-05.
 
-Por cada fila fallida se registrará el Bug enlazado en Jira, con pasos,
-resultado esperado, resultado obtenido, captura y prioridad.
-
-| Prueba fallida | Bug Jira | Prioridad | Evidencia |
+| Incidencia | Bug Jira | Estado | Corrección y verificación |
 | --- | --- | --- | --- |
-| Modal de cancelación, observación de interfaz | Pendiente de registrar o confirmar ID | Menor | [Confirmación](capturas/pruebas/RN-06-02-confirmacion.png) |
+| Texto ambiguo del modal de cancelación | [TC-60](https://sinon-marsh.atlassian.net/browse/TC-60) | Corregida y verificada, según confirmación del Scrum Master | PR #41; verificación de Yael en CP-05 |
+
+La [captura original del modal](capturas/pruebas/RN-06-02-confirmacion.png) se conserva como evidencia histórica de la observación, anterior a la corrección.
+
+Esta observación de interfaz no cambia el resultado de RN-06 ni se cuenta como una prueba principal adicional.
 
 ## 6. Resumen final de ejecución
 
@@ -237,4 +232,5 @@ RNF-002 está validada; los vacíos pendientes de cinco pantallas son una observ
 
 El cierre administrativo de TC-57 y TC-29 requiere integrar este reporte a qa mediante PR y la revisión de Gamaliel.
 Los subcasos y las capturas no se cuentan como pruebas principales adicionales.
+
 
