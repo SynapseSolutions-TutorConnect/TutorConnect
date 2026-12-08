@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="css/t24-responsive.css?v=1">
   <script src="js/t24-navegacion.js?v=1" defer></script>
   <link rel="stylesheet" href="css/t24-cuatro.css?v=1">
-<link rel="stylesheet" href="css/t24-integracion-qa.css?v=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js"></script>
+  <link rel="stylesheet" href="css/t24-integracion-qa.css?v=1">
   <link rel="stylesheet" href="css/t28-ui.css?v=1">
   <script src="js/t28-navegacion.js?v=1" defer></script>
 </head>
@@ -60,9 +63,27 @@
       <p class="text-sm text-slate-500 mt-1">Estadísticas del servicio de asesorías, dictamen de postulaciones y catálogo de materias.</p>
     </div>
 
-    <!-- ===== Sección: Reporte de asesorías (SCR-007 · TC-26 · RF-012) ===== -->
-    <section id="seccion-reporte" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm w-full">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+    <!-- Pestañas principales con botones segmentados -->
+    <div role="tablist" aria-label="Secciones del panel de administración"
+         class="inline-flex flex-wrap rounded-xl border border-slate-200 p-1.5 bg-slate-100/80 mb-6 gap-1 w-full sm:w-auto">
+      <button type="button" role="tab" id="tab-admin-reporte" data-tab="reporte" aria-selected="true" aria-controls="seccion-reporte"
+              class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#1B396A] text-white shadow-sm transition">
+        Reporte de asesorías
+      </button>
+      <button type="button" role="tab" id="tab-admin-postulaciones" data-tab="postulaciones" aria-selected="false" aria-controls="seccion-postulaciones"
+              class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+        Postulaciones (<span id="tab-contador-pendientes">0</span>)
+      </button>
+      <button type="button" role="tab" id="tab-admin-catalogo" data-tab="catalogo" aria-selected="false" aria-controls="seccion-catalogo"
+              class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+        Catálogo de materias
+      </button>
+    </div>
+
+    <!-- ===== Sección 1: Reporte de asesorías (SCR-007 · TC-26 · RF-012) ===== -->
+    <section id="seccion-reporte" role="tabpanel" aria-labelledby="tab-admin-reporte"
+             class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm w-full">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Reporte de asesorías</h2>
           <p id="reporte-rango-texto" class="text-xs text-slate-500 mt-1">Consulta la demanda, realización y calificaciones por periodo.</p>
@@ -72,12 +93,12 @@
         <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-end gap-3">
           <div>
             <label for="reporte-desde" class="block text-xs font-semibold text-slate-600 mb-1">Desde</label>
-            <input type="date" id="reporte-desde"
+            <input type="text" id="reporte-desde"
                    class="w-full sm:w-auto px-3 py-2 border border-slate-200 rounded-lg text-sm text-slate-700 focus:ring-2 focus:ring-[#1B396A] outline-none">
           </div>
           <div>
             <label for="reporte-hasta" class="block text-xs font-semibold text-slate-600 mb-1">Hasta</label>
-            <input type="date" id="reporte-hasta"
+            <input type="text" id="reporte-hasta"
                    class="w-full sm:w-auto px-3 py-2 border border-slate-200 rounded-lg text-sm text-slate-700 focus:ring-2 focus:ring-[#1B396A] outline-none">
           </div>
           <div class="flex flex-wrap gap-1.5">
@@ -211,14 +232,15 @@
       </div>
     </section>
 
-    <!-- ===== Sección: Postulaciones de asesores (T13 · HU-003) ===== -->
-    <section id="seccion-postulaciones" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mt-8">
+    <!-- ===== Sección 2: Postulaciones de asesores (T13 · HU-003) ===== -->
+    <section id="seccion-postulaciones" role="tabpanel" aria-labelledby="tab-admin-postulaciones"
+             class="hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm w-full">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Postulaciones</h2>
           <p class="text-xs text-slate-500 mt-1">Dictamina solicitudes de estudiantes (tutores pares) y profesores para asesorar materias.</p>
         </div>
-        <!-- Pestañas Pendientes / Historial -->
+        <!-- Sub-pestañas Pendientes / Historial -->
         <div class="inline-flex rounded-lg border border-slate-200 p-1 bg-slate-50 self-start">
           <button type="button" id="tab-postulaciones-pendientes" class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#1B396A] text-white transition">
             Postulaciones pendientes (<span id="contador-pendientes">0</span>)
@@ -249,8 +271,9 @@
       </p>
     </section>
 
-    <!-- ===== Sección: Catálogo de materias (T12 · HU-002) ===== -->
-    <section id="seccion-catalogo" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mt-8">
+    <!-- ===== Sección 3: Catálogo de materias (T12 · HU-002) ===== -->
+    <section id="seccion-catalogo" role="tabpanel" aria-labelledby="tab-admin-catalogo"
+             class="hidden bg-white p-6 rounded-xl border border-slate-200 shadow-sm w-full">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <h2 class="text-lg font-bold text-slate-900">Catálogo de materias</h2>
         <button id="btn-agregar-materia" class="bg-[#1B396A] hover:bg-[#13274A] text-white px-4 py-2 rounded-lg text-sm font-bold transition shadow-sm">
@@ -259,16 +282,25 @@
       </div>
       <!-- Filtros y buscador -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-        <div><label for="buscar-materia">Buscar materia</label><input type="search" id="buscar-materia" placeholder="Buscar por nombre…"
-               class="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-[#1B396A] outline-none"></div>
-        <div><label for="filtro-carrera">Carrera</label><select id="filtro-carrera" class="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#1B396A] outline-none">
-          <option value="">Todas las carreras</option>
-        </select></div>
-        <div><label for="filtro-estado">Estado</label><select id="filtro-estado" class="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#1B396A] outline-none">
-          <option value="todas">Todas</option>
-          <option value="activas">Activas</option>
-          <option value="inactivas">Inactivas</option>
-        </select></div>
+        <div>
+          <label for="buscar-materia">Buscar materia</label>
+          <input type="search" id="buscar-materia" placeholder="Buscar por nombre…"
+                 class="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-[#1B396A] outline-none">
+        </div>
+        <div>
+          <label for="filtro-carrera">Carrera</label>
+          <select id="filtro-carrera" class="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#1B396A] outline-none">
+            <option value="">Todas las carreras</option>
+          </select>
+        </div>
+        <div>
+          <label for="filtro-estado">Estado</label>
+          <select id="filtro-estado" class="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-[#1B396A] outline-none">
+            <option value="todas">Todas</option>
+            <option value="activas">Activas</option>
+            <option value="inactivas">Inactivas</option>
+          </select>
+        </div>
       </div>
 
       <!-- Tabla -->
@@ -294,13 +326,14 @@
       <p id="catalogo-sin-resultados" class="hidden text-center text-slate-500 py-6">No hay materias que coincidan con los filtros.</p>
     </section>
   </main>
-<nav class="t24-inferior" aria-label="Navegación móvil">
-<a href="panel.html">Inicio</a>
-<a href="buscar.html" data-rol="Estudiante" class="hidden">Buscar</a>
-<a href="solicitudes.html" data-rol="Estudiante,Profesor" class="hidden">Mis citas</a>
-<a href="admin.html" data-rol="Coordinador" class="hidden" aria-current="page">Administración</a>
-<a href="perfil.html">Perfil</a>
-</nav>
+
+  <nav class="t24-inferior" aria-label="Navegación móvil">
+    <a href="panel.html">Inicio</a>
+    <a href="buscar.html" data-rol="Estudiante" class="hidden">Buscar</a>
+    <a href="solicitudes.html" data-rol="Estudiante,Profesor" class="hidden">Mis citas</a>
+    <a href="admin.html" data-rol="Coordinador" class="hidden" aria-current="page">Administración</a>
+    <a href="perfil.html">Perfil</a>
+  </nav>
 
   <!-- ===== Diálogo: confirmar rechazo de postulación (T13) ===== -->
   <div id="modal-confirmar-rechazo" class="hidden fixed inset-0 z-40 bg-black/40 flex items-center justify-center p-4">
@@ -358,9 +391,97 @@
   <script src="js/t24-cuatro.js?v=tc44-2"></script>
   <script>
     t24Arrancar(['Coordinador'], async () => {
-      iniciarReportes();
-      await iniciarPostulacionesAdmin();
-      await iniciarCatalogo();
+      const TABS_VALIDAS = ['reporte', 'postulaciones', 'catalogo'];
+      const tabsInicializadas = { reporte: false, postulaciones: false, catalogo: false };
+      const tabsCargando = { reporte: false, postulaciones: false, catalogo: false };
+
+      const botonesTab = {
+        reporte: document.getElementById('tab-admin-reporte'),
+        postulaciones: document.getElementById('tab-admin-postulaciones'),
+        catalogo: document.getElementById('tab-admin-catalogo'),
+      };
+
+      const seccionesTab = {
+        reporte: document.getElementById('seccion-reporte'),
+        postulaciones: document.getElementById('seccion-postulaciones'),
+        catalogo: document.getElementById('seccion-catalogo'),
+      };
+
+      const CLASE_TAB_ACTIVA = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#1B396A] text-white shadow-sm transition';
+      const CLASE_TAB_INACTIVA = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+
+      // Sincroniza el contador de la pestaña principal con el contador interno de catalogo.js
+      const spanContadorInterno = document.getElementById('contador-pendientes');
+      const spanContadorTab = document.getElementById('tab-contador-pendientes');
+      if (spanContadorInterno && spanContadorTab) {
+        new MutationObserver(() => {
+          spanContadorTab.textContent = spanContadorInterno.textContent;
+        }).observe(spanContadorInterno, { childList: true, characterData: true, subtree: true });
+      }
+
+      // Consulta ligera solo del conteo inicial cuando Postulaciones aún no se ha abierto
+      async function cargarContadorInicialPostulaciones() {
+        const { count, error } = await db
+          .from('v_postulaciones')
+          .select('id_asesor_materia', { count: 'exact', head: true })
+          .eq('estado_autorizacion', 'Pendiente');
+
+        if (!error && typeof count === 'number' && spanContadorTab) {
+          spanContadorTab.textContent = count;
+        }
+      }
+
+      function obtenerTabDesdeHash() {
+        const hash = window.location.hash.replace('#', '').trim().toLowerCase();
+        return TABS_VALIDAS.includes(hash) ? hash : 'reporte';
+      }
+
+      async function activarTab(nombreTab, actualizarHash = true) {
+        const destino = TABS_VALIDAS.includes(nombreTab) ? nombreTab : 'reporte';
+
+        TABS_VALIDAS.forEach((clave) => {
+          const activa = clave === destino;
+          botonesTab[clave].className = activa ? CLASE_TAB_ACTIVA : CLASE_TAB_INACTIVA;
+          botonesTab[clave].setAttribute('aria-selected', String(activa));
+          seccionesTab[clave].classList.toggle('hidden', !activa);
+        });
+
+        if (actualizarHash && window.location.hash !== `#${destino}`) {
+          history.replaceState(null, '', `#${destino}`);
+        }
+
+        if (!tabsInicializadas[destino] && !tabsCargando[destino]) {
+          tabsCargando[destino] = true;
+          try {
+            if (destino === 'reporte') {
+              await iniciarReportes();
+            } else if (destino === 'postulaciones') {
+              await iniciarPostulacionesAdmin();
+            } else if (destino === 'catalogo') {
+              await iniciarCatalogo();
+            }
+            tabsInicializadas[destino] = true;
+          } finally {
+            tabsCargando[destino] = false;
+          }
+        }
+      }
+
+      TABS_VALIDAS.forEach((clave) => {
+        botonesTab[clave].addEventListener('click', () => activarTab(clave, true));
+      });
+
+      window.addEventListener('hashchange', () => {
+        activarTab(obtenerTabDesdeHash(), false);
+      });
+
+      const tabInicial = obtenerTabDesdeHash();
+      await activarTab(tabInicial, false);
+
+      // Si no se abrió directamente en Postulaciones, obtiene solo el contador para mostrarlo en la pestaña
+      if (tabInicial !== 'postulaciones') {
+        await cargarContadorInicialPostulaciones();
+      }
     });
   </script>
 </body>
