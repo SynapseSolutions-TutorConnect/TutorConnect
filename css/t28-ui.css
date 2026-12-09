@@ -21,6 +21,9 @@ header .t28-navegacion .t28-enlace[aria-current=page] { background:#fff; color:#
 @media (min-width:1024px) {
   header .t28-navegacion { border-right:1px solid #284b7c; }
   header .t28-navegacion .t28-enlace { padding:12px; }
+    /* TC-61: en la barra lateral vertical se anula el margen horizontal de space-x-8 y no se parten palabras */
+  header .t28-navegacion.space-x-8 > :not([hidden]) ~ :not([hidden]) { margin-left:0; margin-right:0; }
+  header .t28-navegacion .t28-enlace > span { overflow-wrap:break-word; }
 }
 @media (max-width:767px) {
   :is(.t24-inferior, .navegacion-movil, .navegacion-movil-panel).t28-navegacion .t28-enlace:not(.hidden):not([hidden]) { flex-direction:column; justify-content:center; gap:4px; padding:7px 3px; min-height:60px; line-height:1.25; }
