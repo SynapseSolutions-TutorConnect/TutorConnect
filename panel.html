@@ -4,27 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TutorConnect - Inicio</title>
-    <link rel="stylesheet" href="css/t28-visual.css?v=1">
+  <link rel="stylesheet" href="css/t28-visual.css?v=1">
   <script src="js/t28-erizo.js?v=1" defer></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/estilos.css?v=t24-panel-1">
-<link rel="stylesheet" href="css/t24-integracion-qa.css?v=1">
+  <link rel="stylesheet" href="css/t24-responsive.css?v=2">
+  <script src="js/t24-navegacion.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/t24-integracion-qa.css?v=1">
   <link rel="stylesheet" href="css/t28-ui.css?v=1">
   <script src="js/t28-navegacion.js?v=1" defer></script>
 </head>
-<body class="pagina-panel bg-[#F8FAFC] flex min-h-screen w-full m-0 p-0 overflow-x-hidden flex-col">
+<body class="t24-lote pagina-panel bg-[#F8FAFC] flex min-h-screen w-full m-0 p-0 overflow-x-hidden flex-col">
 
   <!-- Header a todo lo ancho -->
-  <header class="bg-[#1B396A] text-white w-full shadow-sm sticky top-0 z-40">
+  <header class="bg-[#1B396A] text-white w-full shadow-sm">
     <div class="w-full px-4 sm:px-6 lg:px-12 h-16 flex items-center justify-between">
       <div class="flex items-center space-x-3 cursor-pointer">
         <span class="bg-white text-[#1B396A] font-bold px-2.5 py-1 rounded text-xs tracking-wider shadow-sm">TecNM</span>
         <span class="font-bold text-lg tracking-tight">TutorConnect</span>
       </div>
 
-      <!-- Navegación Responsiva -->
-      <nav class="hidden md:flex space-x-8 text-sm font-medium">
-        <a href="panel.html" class="border-b-2 border-white pb-1 text-white">Inicio</a>
+      <!-- Navegación Responsiva / Barra Lateral -->
+      <nav id="t24-menu" aria-label="Navegación principal" class="hidden md:flex space-x-8 text-sm font-medium">
+        <a href="panel.html" aria-current="page" class="text-white transition">Inicio</a>
         <a href="buscar.html" data-rol="Estudiante" class="text-slate-300 hover:text-white transition">Buscar asesoría</a>
         <a href="solicitudes.html" data-rol="Estudiante,Profesor" class="text-slate-300 hover:text-white transition">Mis solicitudes</a>
         <a href="postulacion.html" data-rol="Estudiante,Profesor" class="text-slate-300 hover:text-white transition">Postular como tutor</a>
@@ -40,45 +42,13 @@
           <span id="campana-punto" class="hidden absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-[#1B396A]"></span>
         </button>
         <!-- Badge de Usuario -->
-        <div id="avatar-iniciales" title="" class="w-8 h-8 rounded-full bg-blue-400 flex items-center justify-center font-bold text-xs shadow-sm border border-blue-500">
-
-        </div>
+        <div id="avatar-iniciales" title="" class="w-8 h-8 rounded-full bg-blue-400 flex items-center justify-center font-bold text-xs shadow-sm border border-blue-500"></div>
         <button id="btn-cerrar-sesion" class="hidden sm:inline-block text-xs font-semibold text-slate-200 hover:text-white border border-slate-400 hover:border-white rounded-lg px-3 py-1.5 transition">
           Cerrar sesión
         </button>
-        <button id="btn-menu-panel"
-        type="button"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-        aria-controls="menu-panel-movil"
-        class="md:hidden text-white hover:text-slate-300">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
+        <button id="t24-menu-boton" type="button" class="t24-menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="t24-menu">☰</button>
       </div>
     </div>
-    <nav id="menu-panel-movil"
-     aria-label="Opciones adicionales"
-     class="hidden md:hidden px-4 pb-4">
-  <a href="postulacion.html"
-     data-rol="Estudiante,Profesor"
-     class="hidden block px-3 py-3 rounded-lg hover:bg-white/10">
-    Postular como tutor
-  </a>
-  <a href="agenda.html"
-     data-asesor
-     class="hidden block px-3 py-3 rounded-lg hover:bg-white/10">
-    Mi agenda
-  </a>
-  <a href="admin.html"
-     data-rol="Coordinador"
-     class="hidden block px-3 py-3 rounded-lg hover:bg-white/10">
-    Administración
-  </a>
-  <a href="perfil.html"
-     class="block px-3 py-3 rounded-lg hover:bg-white/10">
-    Perfil y cierre de sesión
-  </a>
-</nav>
   </header>
 
   <!-- Contenedor Principal (w-full) -->
@@ -103,10 +73,10 @@
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex-1">
         <div class="flex items-center justify-between mb-4">
           <h2 id="titulo-notificaciones"
-    tabindex="-1"
-    class="text-lg font-bold text-slate-900">
-  Notificaciones
-</h2>
+              tabindex="-1"
+              class="text-lg font-bold text-slate-900">
+            Notificaciones
+          </h2>
           <button type="button" id="btn-marcar-leidas" class="hidden text-[11px] font-bold text-[#1B396A] bg-blue-50 px-2 py-0.5 rounded cursor-pointer hover:bg-blue-100 transition">Marcar leídas</button>
         </div>
 
@@ -126,27 +96,29 @@
       </div>
 
       <div id="proximas" class="space-y-4" aria-busy="true">
-  <p role="status" class="text-sm text-slate-600">
-    Cargando próximas citas…
-  </p>
-</div>
+        <p role="status" class="text-sm text-slate-600">
+          Cargando próximas citas…
+        </p>
+      </div>
     </div>
   </main>
-  <nav class="navegacion-movil-panel" aria-label="Navegación principal móvil">
-  <a href="panel.html" aria-current="page">Inicio</a>
-  <a href="buscar.html" data-rol="Estudiante" class="hidden">Buscar</a>
-  <a href="solicitudes.html"
-     data-rol="Estudiante,Profesor"
-     class="hidden">Mis citas</a>
-  <a href="admin.html"
-     data-rol="Coordinador"
-     class="hidden">Administración</a>
-  <a href="perfil.html">Perfil</a>
-</nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/sesion.js?v=t24-qa-1"></script>
-<script src="js/notificaciones.js?v=t24-qa-1"></script>
-<script src="js/panel.js?v=t24-qa-1"></script>
+
+  <nav class="t24-inferior navegacion-movil-panel" aria-label="Navegación principal móvil">
+    <a href="panel.html" aria-current="page">Inicio</a>
+    <a href="buscar.html" data-rol="Estudiante" class="hidden">Buscar</a>
+    <a href="solicitudes.html"
+       data-rol="Estudiante,Profesor"
+       class="hidden">Mis citas</a>
+    <a href="admin.html"
+       data-rol="Coordinador"
+       class="hidden">Administración</a>
+    <a href="perfil.html">Perfil</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/sesion.js?v=t24-qa-1"></script>
+  <script src="js/notificaciones.js?v=t24-qa-1"></script>
+  <script src="js/panel.js?v=t24-qa-1"></script>
 </body>
 </html>
