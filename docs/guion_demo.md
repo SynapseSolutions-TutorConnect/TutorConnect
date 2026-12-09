@@ -34,7 +34,7 @@
 
 > La columna **Probado** se marca con ✔ y la fecha solo después de recorrer ese paso en el ensayo con los datos de `sql/datos_demo.sql`.
 
-## Reparto de la presentación (12 diapositivas)
+## Reparto de la presentación (13 diapositivas)
 
 | Diapositivas | Presenta |
 |---|---|
@@ -42,7 +42,11 @@
 | 4 Objetivos · 5 Proceso TO-BE | Ximena |
 | 6 Alcance · 7 Arquitectura | Edgar |
 | 8 Modelo de datos · 9 Scrum y Jira | Carlos |
-| 10 Resultados · 11 Limitaciones y trabajo futuro · 12 Cierre | Yael |
+| 10 Resultados de pruebas | Yael |
+| 11 Entrega, capacitación y documentación | Ximena |
+| 12 Limitaciones y trabajo futuro · 13 Cierre y preguntas | Yael |
+
+Durante la revisión, Gamaliel llena el **formato de registro de la revisión** (`docs/presentacion/TutorConnect_Registro_Revision.pdf`): preguntas del docente, observaciones, decisión de aceptación y pendientes.
 
 ## Plan B (si falla internet, Firebase o Supabase)
 
