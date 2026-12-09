@@ -80,7 +80,7 @@ Resultado: ✅ funciona igual que en los demás · ⚠️ funciona con diferenci
 
 ## Notas
 
-1. En los tres navegadores estudiante3 no tenía ninguna cita pendiente de calificar (la cita de prueba de CP-06 ya estaba evaluada), así que en el flujo 4 se revisó la vista de citas Evaluadas. La acción de calificar se prueba en CP-06 de la TC-56 cuando se recreen los datos con `sql/datos_cp06.sql`.
+1. En los tres navegadores estudiante3 no tenía ninguna cita pendiente de calificar (la cita de prueba de CP-06 ya estaba evaluada), así que en el flujo 4 se revisó la vista de citas Evaluadas. La acción de calificar se probó después en CP-06 de la TC-56, tras recrear los datos con `sql/datos_cp06.sql` (ver `docs/regresion_tc56.md`).
 2. Los números del Reporte suben en 1 entre navegadores (Solicitadas 97 → 98 → 99; Canceladas 24 → 25 → 26) porque cuentan la solicitud que se hizo y se retiró en cada navegador. Es el comportamiento esperado.
 3. Las sesiones usan `sessionStorage`, así que cada navegador inició sesión por separado.
 4. Las contraseñas no se incluyen en este documento ni en las capturas.
