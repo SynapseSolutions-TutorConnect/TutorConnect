@@ -91,6 +91,10 @@ html, body {
     text-decoration: none;
   }
 
+  .pagina-buscar .navegacion-movil a.hidden {
+    display: none;
+  }
+
   .pagina-buscar .navegacion-movil a[aria-current="page"] {
     background: #1b396a;
     color: #ffffff;
