@@ -1,8 +1,39 @@
 # TutorConnect
-Plataforma web de tutorías y asesorías académicas del TecNM Campus Pachuca
 
-Enlace publico de TutorConnect:
-https://synapsesolutions-tutorconnect.github.io/TutorConnect/
+Plataforma web de tutorías y asesorías académicas del TecNM Campus Pachuca.
+
+**Sitio publicado:** https://synapsesolutions-tutorconnect.github.io/TutorConnect/
+
+## Descripción
+
+TutorConnect centraliza la gestión de asesorías académicas. El estudiante busca asesorías por materia y fecha y solicita un horario; el asesor (profesor o estudiante autorizado como tutor par) publica su disponibilidad y acepta o rechaza solicitudes; la coordinación administra el catálogo de materias, autoriza a los asesores y consulta reportes del servicio.
+
+## Objetivo general
+
+Desarrollar una aplicación web que permita a estudiantes, asesores y coordinación del TecNM Campus Pachuca solicitar, programar, dar seguimiento y evaluar asesorías académicas desde un solo lugar.
+
+## Equipo Synapse Solutions
+
+| Integrante | Rol en Scrum |
+|---|---|
+| Gamaliel Jiménez Oropeza | Scrum Master |
+| Ximena Alcántara Omaña | Developer |
+| Carlos Valle Suárez | Developer |
+| Edgar Charrez Dothi | Developer |
+| Yael Hernández Jiménez | Developer |
+
+## Tecnologías
+
+| Componente | Tecnología |
+|---|---|
+| Interfaz | HTML5, CSS3, JavaScript (ES6+) y Tailwind CSS (CDN) |
+| Base de datos | PostgreSQL en Supabase (vistas, funciones RPC y políticas RLS) |
+| Autenticación | Supabase Auth |
+| Conexión | supabase-js v2 |
+| Editor | Visual Studio Code con Live Server |
+| Control de versiones | Git, GitHub y GitHub Desktop |
+| Publicación | GitHub Pages |
+| Gestión | Jira y Confluence |
 
 ## Usuarios de prueba — T04
 
